@@ -1,5 +1,6 @@
 // The policy statements (src/lib/policies.ts): each choice is described exactly as the chain behaves, and the wizard shows those statements.
 import { describe, expect, it } from 'vitest'
+import { reactive } from 'vue'
 import { mount } from '@vue/test-utils'
 import type { MetadataPolicy, PackagePolicy, PublishResult, SupplyPolicy, TokenConfig } from '@meddleware/token-issuance-client'
 import ConfigForm from '../src/components/ConfigForm.vue'
@@ -119,7 +120,8 @@ describe('the wizard shows those statements', () => {
 
   // Shows the hint under each policy select for the chosen option and updates it when the choice changes.
   it('shows the hint under each policy select for the chosen option and updates it when the choice changes', async () => {
-    const form = emptyForm()
+    // @vue/test-utils 2.6 no longer makes a plain object prop deeply reactive; the form is mutated in place by the selects' v-model, so it is made reactive here.
+    const form = reactive(emptyForm())
     const w = mount(ConfigForm, {
       props: { form, errors: {}, canProceed: true, network: 'testnet', connected: true, formStep: 'settings' },
       global: { stubs: { LicensePicker: true } },
