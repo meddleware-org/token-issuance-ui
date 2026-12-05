@@ -1,6 +1,6 @@
 {
   "name": "@meddleware/token-issuance-ui",
-  "version": "0.0.51",
+  "version": "0.0.52",
   "type": "module",
   "license": "0BSD",
   "repository": {
@@ -55,9 +55,9 @@
     "lhci": "VITE_ALLOW_UNSET_TREASURY=1 npm run build && lhci autorun"
   },
   "dependencies": {
-    "@meddleware/design-tokens": "^0.1.14",
+    "@meddleware/design-tokens": "^0.1.15",
     "@meddleware/token-issuance-client": "^0.0.17",
-    "@meddleware/ui": "^0.1.47",
+    "@meddleware/ui": "^0.1.48",
     "@meddleware/walrus-storage-client": "^0.0.36",
     "@meddleware/walrus-storage-kit": "^0.1.44",
     "@meddleware/web-utils": "^0.0.5",
