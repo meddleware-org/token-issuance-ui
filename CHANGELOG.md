@@ -9,10 +9,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - The footer carries the trading disclosure a company's website must show ("Meddleware is a trading name of Meddleware Ltd, registered in
-  England and Wales, company no. 17599393. Registered office: …" and a contact address), from `AppToolShell` in `@meddleware/ui` 0.1.48.
+  England and Wales, company no. 17599393. Registered office: …" and a contact address), from `AppToolShell` in `@meddleware/ui` 0.1.49.
 
 ### Changed
-- `@meddleware/ui` ^0.1.48 and `@meddleware/design-tokens` ^0.1.15.
+- `@meddleware/ui` ^0.1.49 and `@meddleware/design-tokens` ^0.1.16.
 
 ## [0.0.51] - 2026-11-27
 

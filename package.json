@@ -55,9 +55,9 @@
     "lhci": "VITE_ALLOW_UNSET_TREASURY=1 npm run build && lhci autorun"
   },
   "dependencies": {
-    "@meddleware/design-tokens": "^0.1.15",
+    "@meddleware/design-tokens": "^0.1.16",
     "@meddleware/token-issuance-client": "^0.0.17",
-    "@meddleware/ui": "^0.1.48",
+    "@meddleware/ui": "^0.1.49",
     "@meddleware/walrus-storage-client": "^0.0.36",
     "@meddleware/walrus-storage-kit": "^0.1.44",
     "@meddleware/web-utils": "^0.0.5",
