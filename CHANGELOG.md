@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.0.54] - 2026-12-06
+
+### Fixed
+
+- **The publish gas budget default is 1.5 SUI (was 0.5 SUI).** On current networks a token package publish costs about 1.05 SUI of gas (dry run on testnet and mainnet, 2026-12-06: 1.031 SUI computation + 0.019 SUI storage; it was 0.02 SUI), so a 0.5 SUI budget failed with `InsufficientGas`. The review panel states the amount set aside; `VITE_PUBLISH_GAS_BUDGET` still overrides it. A deploy needs about 3.1 SUI in total with the 2 SUI platform fee.
+- `@meddleware/token-issuance-client` 0.0.19 (template 1.0.16 built with Sui 1.85.2).
+
 ## [0.0.53] - 2026-12-06
 
 ### Changed

@@ -72,7 +72,7 @@ override one. See [.env.example](.env.example) for the full list.
 | `VITE_FEE_TREASURY_TESTNET` / `_MAINNET` | Treasury that receives the fee. **A production build fails if the testnet one is the zero address** (bypass with `VITE_ALLOW_UNSET_TREASURY=1`). Mainnet is optional: while `_MAINNET` is unset the app says token issuance is not open on mainnet and deploys nothing there; set it to the entity's treasury address to open it. | testnet: committed address; mainnet: none |
 | `VITE_FEE_MIST` | Flat fee split from the user's gas coin. | `2000000000` (2 SUI) |
 | `VITE_RPC_TESTNET` / `_MAINNET` | gRPC fullnode endpoint (set a paid RPC for production). JSON-RPC-only endpoints do not work. | public fullnodes |
-| `VITE_PUBLISH_GAS_BUDGET` | Publish gas budget (MIST). | `500000000` |
+| `VITE_PUBLISH_GAS_BUDGET` | Publish gas budget (MIST): a ceiling, not a charge. A template publish costs about 1.05 SUI on current networks (dry run 2026-12-06), so anything below that fails with `InsufficientGas`. | `1500000000` |
 | `VITE_PUBLIC_URL` | Site origin (no trailing slash) for the canonical URL and Open Graph tags in `index.html`. | `https://sui-token-issuance.meddleware.co.uk` (`.env.production`) |
 | `VITE_WALRUS_RELAY_TESTNET` / `_MAINNET` | Your own upload relay (to collect the tip). Unset → public Mysten relay (earns nothing). | public relay |
 | `VITE_WALRUS_MAX_TIP_MIST` | Client-side max relay tip. **Must exceed your relay's tip** or uploads fail. | `5000000` (0.005 SUI) |
@@ -195,11 +195,12 @@ testnet mode with the RPC pointed at the local node).
 | `VITE_RPC_TESTNET` / `_MAINNET` and `E2E_RPC` | gRPC endpoint for the build (browser) and the node-side verifier. Defaults to the public fullnodes. |
 | `E2E_MAINNET_CONFIRM=1` | **Mainnet only.** Without it the mainnet runner aborts cleanly (fail-safe default) so it can never publish by accident. |
 
-A full fee-charging run needs the key to hold **≥ gas budget + fee** (0.5 SUI publish gas budget + 2 SUI fee =
-~2.5 SUI). The gas actually spent is far lower: a template publish costs about 0.019 SUI on mainnet and 0.02 SUI on
-testnet (dry run, 2026-10-19).
+A full fee-charging run needs the key to hold **≥ gas budget + fee** (1.5 SUI publish gas budget + 2 SUI fee =
+~3.5 SUI). The gas actually spent is about 1.05 SUI (1.031 SUI computation + 0.019 SUI storage; dry run on mainnet and testnet,
+2026-12-06). Until late 2026 it was 0.02 SUI: Sui's computation charge for a package publish rose by about a thousand times,
+which is why the budget was raised from 0.5 SUI.
 For a first dry run you can lower `VITE_FEE_MIST` or leave the treasury unset (`VITE_ALLOW_UNSET_TREASURY=1`)
-so only the 0.5 SUI gas budget is needed.
+so only the 1.5 SUI gas budget is needed.
 
 Example (testnet):
 

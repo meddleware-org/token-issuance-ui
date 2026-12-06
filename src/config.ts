@@ -61,7 +61,7 @@ export function isNetworkOpen(network: Network, treasuries: Record<Network, stri
 }
 
 /** Gas budget for the publish transaction (MIST). */
-export const PUBLISH_GAS_BUDGET: bigint = BigInt(env.VITE_PUBLISH_GAS_BUDGET || '500000000')
+export const PUBLISH_GAS_BUDGET: bigint = BigInt(env.VITE_PUBLISH_GAS_BUDGET || '1500000000')
 
 /** Networks selectable in the UI. Ship testnet first. */
 export const SELECTABLE_NETWORKS: Network[] = ['testnet', 'mainnet']
