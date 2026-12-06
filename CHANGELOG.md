@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.0.53] - 2026-12-06
+
+### Changed
+- `@meddleware/token-issuance-client` ^0.0.18: the bundled coin template is token-issuance-template-sui 1.0.15 (commented source; the
+  bytecode is unchanged). `minimatch` 11.0.10 in the lock file (advisory; development tools only).
+
 ## [0.0.52] - 2026-12-05
 
 ### Added
