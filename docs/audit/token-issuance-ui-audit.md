@@ -434,7 +434,7 @@ checked with the earlier repository-wide identity. This repository publishes no 
 
 ### F32 — Self-hosted registry mirror jobs
 
-**Severity:** Info   **Disposition:** DEFERRED (maintainer; `OPERATOR_TASKS.md` "Image registry credentials — record scope and rotation")
+**Severity:** Info   **Disposition:** DEFERRED (FU-0009; maintainer; `OPERATOR_TASKS.md` "Image registry credentials — record scope and rotation")
 **Where:** `docker-publish.yml` `mirror-private` job
 **Issue:** the mirror job is `continue-on-error: true` (it copies the published, signed image by digest, no rebuild) and fails without registry credentials; the quay.io
 and Docker Hub tokens (`QUAY_TOKEN`, `DOCKERHUB_TOKEN`) are long-lived and not yet inventoried.
