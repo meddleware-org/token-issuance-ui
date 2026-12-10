@@ -16,6 +16,7 @@ This page lists what the project speaks today, what is planned, what was conside
 - WCAG 2.2 level AA with AAA contrast (W3C), tested on every change
 - No cookie and no browser storage before an action, tested on every change
 - RFC 3339 timestamps
+- /.well-known/security.txt (RFC 9116), answered by the ingress for every public host (D157)
 - Wallet Standard (connects any compatible wallet, through @meddleware/wallet-adapter)
 - A sitemap (sitemaps.org) at /sitemap.xml
 - Open Graph tags and an image
@@ -23,7 +24,7 @@ This page lists what the project speaks today, what is planned, what was conside
 
 ## Planned
 
-- /.well-known/security.txt (RFC 9116) and one source for robots.txt and llms.txt
+- One source for robots.txt and llms.txt
 - A machine-readable export of a deployment's result (JSON: coin type, package, capabilities)
 
 ## Considered, not applicable
